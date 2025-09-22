@@ -1,0 +1,48 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Checkpoints / models / weights
+*.pth
+*.pt
+*.ckpt
+*.h5
+*.onnx
+
+# Logs
+logs/
+*.log
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Project-specific
+# Generated outputs
+/data/output/**
+# Cache directories
+Evaluation/__pycache__/
+PyTorch/__pycache__/
+TF-Keras/__pycache__/
+
+# Large datasets (optional: uncomment to ignore all data)
+# /data/**
+# Keep test inputs and configs
+!/data/test/**
+!/PyTorch/configs/**

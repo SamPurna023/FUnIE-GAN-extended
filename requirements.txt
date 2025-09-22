@@ -1,0 +1,15 @@
+# Core
+numpy>=1.26,<2.0
+pillow>=9.0
+
+# Computer vision utilities
+opencv-python-headless>=4.8
+scikit-image>=0.22
+
+# PyTorch (install CPU or CUDA builds as needed)
+# For CPU-only:
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+# For CUDA builds, see: https://pytorch.org/get-started/locally/
+torch
+torchvision
+torchaudio

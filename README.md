@@ -1,83 +1,78 @@
-TensorFlow and PyTorch implementations of the paper *[Fast Underwater Image Enhancement for Improved Visual Perception (RA-L 2020)](https://ieeexplore.ieee.org/document/9001231)* and other GAN-based models.
+# FUnIE-GAN (Extended Version)
 
-![funie-fig](/data/funie.jpg)
+This repository is an **extended version** of the original [FUnIE-GAN](https://github.com/xahidbuffon/FUnIE-GAN) paper implementation (*Fast Underwater Image Enhancement for Improved Visual Perception, RA-L 2020*).  
 
-### Resources
-- Training pipelines for **[FUnIE-GAN](https://ieeexplore.ieee.org/document/9001231)** and **[UGAN](https://ieeexplore.ieee.org/document/8460552) ([original repo](https://github.com/cameronfabbri/Underwater-Color-Correction))**  on [TensorFlow (Keras)](/TF-Keras/) and [PyTorch](/PyTorch/) 
-- Modules for image quality analysis based on **UIQM**, **SSIM**, and **PSNR** ([see Evaluation](/Evaluation/))
+While the original repo focuses purely on GAN-based underwater image enhancement, this version integrates **traditional Digital Image Processing (DIP) techniques** as preprocessing steps, allowing direct comparison between classical methods and modern GAN-based approaches.  
 
-| Enhanced underwater imagery | Improved detection and pose estimation  | 
-|:--------------------|:--------------------|
-| ![det-enh](/data/gif1.gif) | ![det-gif](/data/gif2.gif)     |
+---
 
-
-### FUnIE-GAN Features
-- Provides competitive performance for underwater image enhancement
-- Offers real-time inference on single-board computers
-	- 48+ FPS on Jetson AGX Xavier, 25+ FPS on Jetson TX2
-	- 148+ FPS on Nvidia GTX 1080 
-- Suitable for underwater robotic deployments for enhanced vision 
-
-
-### FUnIE-GAN Pointers
-- Paper: https://ieeexplore.ieee.org/document/9001231
-- Preprint: https://arxiv.org/pdf/1903.09766.pdf
-- Datasets: http://irvlab.cs.umn.edu/resources/euvp-dataset
-- Bibliography entry for citation:
-	```
-	@article{islam2019fast,
-	    title={Fast Underwater Image Enhancement for Improved Visual Perception},
-	    author={Islam, Md Jahidul and Xia, Youya and Sattar, Junaed},
-	    journal={IEEE Robotics and Automation Letters (RA-L)},
-	    volume={5},
-	    number={2},
-	    pages={3227--3234},
-	    year={2020},
-	    publisher={IEEE}
-	}
-	```
-
-### Underwater Image Enhancement: Recent Research and Resources 
-#### 2019
-| Paper  | Theme | Code   | Data |
-|:------------------------|:---------------------|:---------------------|:---------------------|
-| [Multiscale Dense-GAN](https://ieeexplore.ieee.org/abstract/document/8730425)  | Residual multiscale dense block as generator | | |
-| [Fusion-GAN](https://arxiv.org/abs/1906.06819)  | FGAN-based model, loss function formulation |  | [U45](https://github.com/IPNUISTlegal/underwater-test-dataset-U45-) |
-| [UDAE](https://arxiv.org/abs/1905.09000) | U-Net denoising autoencoder |  | | 
-| [VDSR](https://ieeexplore.ieee.org/abstract/document/8763933) | ResNet-based model, loss function formulation  |  | | 
-| [JWCDN](https://arxiv.org/abs/1907.05595) | Joint wavelength compensation and dehazing  |   | 
-| [AWMD-Cycle-GAN](https://www.mdpi.com/2077-1312/7/7/200) | Adaptive weighting for multi-discriminator training  | | | 
-| [WAug Encoder-Decoder](http://openaccess.thecvf.com/content_CVPRW_2019/html/AAMVEM/Jamadandi_Exemplar-based_Underwater_Image_Enhancement_Augmented_by_Wavelet_Corrected_Transforms_CVPRW_2019_paper.html) |  Encoder-decoder module with wavelet pooling and unpooling | [GitHub](https://github.com/AdarshMJ/Underwater-Image-Enhancement-via-Style-Transfer) | |
-| [Water-Net](https://arxiv.org/abs/1901.05495) | Dataset and benchmark |[GitHub](https://github.com/Li-Chongyi/Water-Net_Code) | [UIEB](https://li-chongyi.github.io/proj_benchmark.html) |
+### What’s New in This Extended Version
+- Added **Histogram Equalization (HE)** preprocessing
+- Added **CLAHE (Contrast Limited Adaptive Histogram Equalization)**
+- For each input image, the pipeline generates:
+  - **Raw → GAN**
+  - **Histogram Equalized → GAN**
+  - **CLAHE → GAN**
+- Organized output directories:
+  - `GAN/` → Enhanced images (raw/he/clahe → GAN)  
+  - `histogram/` → Preprocessed images (both HE and CLAHE)    
+  - `compare/` → Side-by-side GAN outputs for easy evaluation  
+- Clean, modular test script that auto-creates folders and saves results.  
 
 
-#### 2017-18
-| Paper  | Theme | Code   | Data |
-|:------------------------|:---------------------|:---------------------|:---------------------|
-| [UGAN](https://ieeexplore.ieee.org/document/8460552)  | Several GAN-based models, dataset formulation | [GitHub](https://github.com/cameronfabbri/Underwater-Color-Correction) | [Uw-imagenet](http://irvlab.cs.umn.edu/resources/) |
-| [Underwater-GAN](https://link.springer.com/chapter/10.1007/978-3-030-05792-3_7) | Loss function formulation, cGAN-based model | | |
-| [LAB-MSR](https://www.sciencedirect.com/science/article/pii/S0925231217305246) | Multi-scale Retinex-based framework | | |
-| [Water-GAN](https://ieeexplore.ieee.org/abstract/document/7995024) | Data generation from in-air image and depth pairings | [GitHub](https://github.com/kskin/WaterGAN) | [MHL, Field data](https://github.com/kskin/WaterGAN) |
-| [UIE-Net](https://ieeexplore.ieee.org/abstract/document/8296508)| CNN-based model for color correction and haze removal | | |
+/data/output/
+├── GAN/ # GAN-enhanced images
+│ ├── name_gan.png
+│ ├── name_he_gan.png
+│ ├── name_clahe_gan.png
+│
+├── histogram/ # Histogram and cla Equalized images
+│ └── name_he.png
+│ └── name_clahe.png
+│
+├── compare/ # Stacked GAN outputs
+└── name_compare.png
 
-#### Non-deep Models
-- [Sea-Thru](http://openaccess.thecvf.com/content_CVPR_2019/papers/Akkaynak_Sea-Thru_A_Method_for_Removing_Water_From_Underwater_Images_CVPR_2019_paper.pdf) ([project page](https://www.deryaakkaynak.com/sea-thru))
-- [Haze-line-aware Color Restoration](https://arxiv.org/pdf/1811.01343.pdf) ([code](https://github.com/danaberman/underwater-hl))
-- [Local Color Mapping Combined with Color Transfer](https://ieeexplore.ieee.org/abstract/document/8659313) ([code](https://github.com/rprotasiuk/underwater_enhancement))
-- [Real-time Model-based Image Color Correction for Underwater Robots](https://arxiv.org/abs/1904.06437) ([code](https://github.com/dartmouthrobotics/underwater_color_enhance))
-- [All-In-One Underwater Image Enhancement using Domain-Adversarial Learning](http://openaccess.thecvf.com/content_CVPRW_2019/papers/UG2+%20Prize%20Challenge/Uplavikar_All-in-One_Underwater_Image_Enhancement_Using_Domain-Adversarial_Learning_CVPRW_2019_paper.pdf) ([code](https://github.com/TAMU-VITA/All-In-One-Underwater-Image-Enhancement-using-Domain-Adversarial-Learning))
-- [Difference Backtracking Deblurring Method for Underwater Images](https://link.springer.com/article/10.1007/s11042-019-7420-z)
-- [Guided Trigonometric Bilateral Filter and Fast Automatic Color correction](https://ieeexplore.ieee.org/abstract/document/6738704)
-- [Red-channel Underwater Image Restoration](https://www.sciencedirect.com/science/article/pii/S1047320314001874) ([code](https://github.com/agaldran/UnderWater))
+### Dataset
+The test images used in this extended version were obtained from the [UIEB dataset on Kaggle](https://www.kaggle.com/datasets/larjeck/uieb-dataset-raw/data).
 
 
-#### Reviews, Metrics, and Benchmarks
-- [Real-world Underwater Enhancement: Challenges, Benchmarks, and Solutions](https://arxiv.org/abs/1901.05320)
-- [Human-Visual-System-Inspired Underwater Image Quality Measures](https://ieeexplore.ieee.org/abstract/document/7305804)
-- [An Underwater Image Enhancement Benchmark Dataset and Beyond](https://arxiv.org/abs/1901.05495)
-- [An Experimental-based Review of Image Enhancement and Restoration Methods](https://arxiv.org/abs/1907.03246) ([code](https://github.com/wangyanckxx/Single-Underwater-Image-Enhancement-and-Color-Restoration))
-- [Diving Deeper into Underwater Image Enhancement: A Survey](https://arxiv.org/abs/1907.07863)
-- [A Revised Underwater Image Formation Model](http://openaccess.thecvf.com/content_cvpr_2018/papers/Akkaynak_A_Revised_Underwater_CVPR_2018_paper.pdf)
+
+### PyTorch testing: preprocessing and outputs
+- The PyTorch test script (`/PyTorch/test.py`) can optionally preprocess each input image using traditional enhancement before passing it to the GAN:
+  - Histogram Equalization (global, on luminance)
+  - CLAHE (local contrast, on LAB-L)
+
+- Per input, the script generates three GAN results:
+  - Original → GAN
+  - Histogram Equalized → GAN
+  - CLAHE → GAN
+
+- Outputs (auto-created) are written under `/data/output/`:
+  - `/data/output/GAN/`: `{name}_gan.png`, `{name}_he_gan.png`, `{name}_clahe_gan.png`
+  - `/data/output/histogram/`: `{name}_he.png`, `{name}_clahe.png` (preprocessed images before GAN)
+  - `/data/output/compare/`: `{name}_compare.png` (side-by-side: GAN(original) | GAN(HE) | GAN(CLAHE))
+
+- Extra dependencies used by the test script:
+  - `opencv-python-headless` (or `opencv-python`)
+  - `scikit-image` (optional; OpenCV is sufficient for HE/CLAHE)
+
+
+---
+
+### Installation
+
+Clone the repo:  
+```bash
+git clone https://github.com/<your-username>/FUnIE-GAN-extended.git
+cd FUnIE-GAN-extended/PyTorch
+
+pip install -r requirements.txt
+
+- Example usage (run from `/PyTorch`):
+  ```bash
+  python test.py --data_dir "../data/test/A/" --model_name "funiegan" --model_path "models/funie_generator.pth"
+  ```
 
 
 
