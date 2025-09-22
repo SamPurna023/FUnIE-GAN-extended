@@ -6,6 +6,8 @@ While the original repo focuses purely on GAN-based underwater image enhancement
 
 ---
 
+![comp-fig](/data/underwater_comp.png)
+
 ### What’s New in This Extended Version
 - Added **Histogram Equalization (HE)** preprocessing
 - Added **CLAHE (Contrast Limited Adaptive Histogram Equalization)**
@@ -32,6 +34,11 @@ While the original repo focuses purely on GAN-based underwater image enhancement
 │
 ├── compare/ # Stacked GAN outputs
 └── name_compare.png
+
+| Raw image | Enhanced GAN images  | 
+|:--------------------|:--------------------|
+| ![org-fig](data/test/A/img11.png) | ![enh-fig](data/output/compare/img11_compare.png)     |
+
 
 ### Dataset
 The test images used in this extended version were obtained from the [UIEB dataset on Kaggle](https://www.kaggle.com/datasets/larjeck/uieb-dataset-raw/data).
