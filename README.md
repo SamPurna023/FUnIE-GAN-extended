@@ -71,7 +71,7 @@ The test images used in this extended version were obtained from the [UIEB datas
 
 Clone the repo:  
 ```bash
-git clone https://github.com/<your-username>/FUnIE-GAN-extended.git
+git clone https://github.com/SamPurna023/FUnIE-GAN-extended.git
 cd FUnIE-GAN-extended/PyTorch
 
 pip install -r requirements.txt
