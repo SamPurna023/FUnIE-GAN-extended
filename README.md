@@ -78,6 +78,7 @@ pip install -r requirements.txt
 
 - Example usage (run from `/PyTorch`):
   ```bash
+  cd PyTorch
   python test.py --data_dir "../data/test/A/" --model_name "funiegan" --model_path "models/funie_generator.pth"
   ```
 
